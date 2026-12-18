@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#9ee7dd" />
+    <link rel="icon" href="./store.svg" />
+    <title>开店之前 · 补货小队</title>
+  </head>
+  <body>
+    <main id="game" aria-label="开店之前 · 补货小队">
+      <header>
+        <button id="levels" aria-label="选择关卡">
+          <img src="./store.svg" alt="" />
+          <span id="rank" class="rank"></span>
+          <strong id="lv">第 1 关</strong><i data-icon="down"></i>
+        </button>
+        <div id="progress">
+          <div><i data-icon="box"></i>已收 <b id="score"></b></div>
+          <div id="track"><span id="fill"></span></div>
+        </div>
+        <button id="volume" aria-label="声音"></button>
+        <button id="pause" aria-label="暂停" data-icon="pause"></button>
+      </header>
+      <section id="world" aria-label="卖场与单向传送带">
+        <canvas id="view" aria-label="点击金色底行商品，若有多单则选择其中一张"></canvas>
+        <div class="tag" aria-hidden="true" hidden><img alt="" /><b></b></div>
+        <div class="tag" aria-hidden="true" hidden><img alt="" /><b></b></div>
+        <div class="tag" aria-hidden="true" hidden><img alt="" /><b></b></div>
+        <aside id="tutorial" aria-label="新手引导" hidden>
+          <div id="coach" aria-hidden="true"></div>
+          <div id="lesson-copy" role="status" aria-atomic="true">
+            <div class="lesson-header">新手引导 <span id="lesson-number"></span><i id="lesson-meter"></i></div>
+            <strong id="lesson-title"></strong>
+            <div id="lesson-detail"></div>
+          </div>
+          <button id="skip-lesson" aria-label="跳过引导">跳过 <i data-icon="fast"></i></button>
+        </aside>
+        <div id="ribbon" role="status" hidden></div>
+      </section>
+      <section id="deck">
+        <div id="cars" aria-label="补货车"></div>
+        <div id="guide">
+          <i data-icon="clip"></i><strong id="message" role="status"></strong>
+          <button id="help" data-icon="help" aria-label="怎么玩"></button>
+        </div>
+        <div id="orders" aria-label="点补货单派车"></div>
+        <div id="opened" hidden>
+          <div class="welcome">
+            <img src="./store.svg" alt="" />
+            <div>
+              <h2>开门营业！</h2>
+              <strong id="victory"></strong>
+            </div>
+          </div>
+          <div id="stats"></div>
+          <div class="win-actions">
+            <button id="replay"><i data-icon="again"></i>重玩本关</button>
+            <button class="big" id="continue"></button>
+          </div>
+        </div>
+        <footer>
+          <button id="restart"><i data-icon="again"></i><span id="restart-label">重开</span></button>
+          <button id="hint"><i data-icon="bulb"></i><span id="hint-label">提示</span></button>
+          <button id="speed"><i data-icon="fast"></i><span id="rate">1× 速度</span></button>
+        </footer>
+      </section>
+    </main>
+    <dialog id="popup" aria-labelledby="modal-title"></dialog>
+    <div id="loading"><img src="./store.svg" alt="" /><b>正在准备开店…</b></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

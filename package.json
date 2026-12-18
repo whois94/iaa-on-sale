@@ -1,0 +1,27 @@
+{
+  "name": "before-opening",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "package:web": "npm run check:poses && npm run build && python3 tools/package_web.py",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "bake:webp": "node --experimental-strip-types tools/bake-webp.mjs",
+    "check:poses": "node --experimental-strip-types tools/bake-poses.mjs --check"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "typescript": "5.9.3",
+    "@types/three": "0.180.0",
+    "vite": "7.3.8"
+  }
+}

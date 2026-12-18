@@ -1,0 +1,115 @@
+/* Keep the pickup strip, carts, order previews and menu available throughout. */
+#tutorial {
+  position: absolute;
+  z-index: 2;
+  top: 23%;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  padding: 3cqw 3.2cqw;
+  background: var(--paper);
+  border: 0.62cqw solid var(--line);
+  border-radius: 4.8cqw;
+  box-shadow: inset 0 -1cqw #ffe8ae, 0 0.85cqw #18536b, 0 2.1cqw 4cqw #09354945;
+}
+#coach {
+  --car: #39a9fe;
+  flex: none;
+  width: 14cqw;
+  height: 14cqw;
+  display: grid;
+  place-items: center;
+  background: #b7efde;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.6cqw #86d7c2;
+}
+#coach svg {
+  width: 12cqw;
+  height: auto;
+  transform: rotate(-8deg);
+}
+#lesson-copy {
+  flex: 1;
+  min-width: 0;
+}
+#tutorial:not([hidden]) + #ribbon {
+  top: 4%;
+}
+.lesson-header {
+  display: flex;
+  gap: 1.4cqw;
+  align-items: center;
+  font-size: 3.1cqw;
+  color: var(--teal);
+}
+#lesson-meter {
+  width: 14cqw;
+  height: 1.6cqw;
+  background: linear-gradient(to right, #1a9685 var(--done), #c8e3db var(--done));
+  border-radius: 2cqw;
+}
+#lesson-title {
+  display: block;
+  font-size: 4.65cqw;
+  line-height: 1.6;
+  font-weight: 900;
+}
+#lesson-detail {
+  font-size: 3.65cqw;
+  font-weight: 650;
+  line-height: 1.42;
+  min-height: 2.84em;
+  white-space: pre-line;
+  text-wrap: balance;
+  color: #31596a;
+}
+#skip-lesson {
+  position: absolute;
+  top: 1cqw;
+  right: 1.5cqw;
+  height: 9.6cqw;
+  padding-inline: 1.4cqw;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #336b73;
+  font-size: 3.55cqw;
+  gap: 0.4cqw;
+}
+#skip-lesson::before {
+  content: '';
+  position: absolute;
+  inset: -1cqw -1cqw -1.5cqw -1cqw;
+}
+#skip-lesson svg {
+  width: 1em;
+}
+.ticket.teach {
+  outline: 0.95cqw solid #ffae12;
+  outline-offset: 0.15cqw;
+  z-index: 1;
+}
+.ticket.teach.later ~ .queue > div:first-child {
+  background: #fff5bb;
+  box-shadow: 0 0 0 0.58cqw #ffae12;
+}
+.ticket.teach::after {
+  content: '';
+  position: absolute;
+  right: -1.45cqw;
+  bottom: -3.5cqw;
+  width: 9.6cqw;
+  height: 10.7cqw;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 43'%3E%3Cg transform='rotate(-22 19 21)' stroke='%23164e64' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fffef7' d='M12 32L5 21Q3 17 6 16Q8 15 12 20V6a3 3 0 016 0v9a3 3 0 016 0v2a3 3 0 015 1v1q5-1 5 4v4q0 3-5 8H15Z'/%3E%3Cpath fill='%23ffbf30' d='M14 33h16v6H14z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0.45cqw 0.3cqw #1d405c55);
+  animation: tap-order 0.8s ease-in-out infinite alternate;
+}
+@keyframes tap-order {
+  to { transform: translate(-0.65cqw, -1.2cqw) scale(0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket.teach::after { animation: none; }
+}

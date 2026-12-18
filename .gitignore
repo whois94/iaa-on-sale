@@ -1,0 +1,21 @@
+# Dependencies and local output
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# macOS, Python and Blender
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.blend[0-9]*

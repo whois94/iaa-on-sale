@@ -1,0 +1,7 @@
+# Keep generated pose checks and the macOS launcher identical across checkouts.
+* text=auto eol=lf
+*.bin binary
+*.glb binary
+*.png binary
+*.wav binary
+*.webp binary
